@@ -86,7 +86,7 @@ class VtmGoAuth:
     def authorize(self):
         """ Start the authorization flow. """
         """ 'scope': 'openid email profile address phone',   """
-        response = util.http_post('https://login.vtm.be/device/authorize', form={
+        response = util.http_post('https://login.vtmgo.be/device/authorize', form={
             'client_id': 'vtm-go-androidtv',
             'scope': 'openid email profile address phone'
         }, headers={
@@ -108,7 +108,7 @@ class VtmGoAuth:
             raise NoLoginException
 
         try:
-            response = util.http_post('https://login.vtm.be/token', form={
+            response = util.http_post('https://login.vtmgo.be/token', form={
                 'device_code': self._account.device_code,
                 'client_id': 'vtm-go-androidtv',
                 'grant_type': 'urn:ietf:params:oauth:grant-type:device_code',
@@ -144,7 +144,7 @@ class VtmGoAuth:
 
         # Return our current token if it is still valid.
         if not self._account.is_valid_token():
-            response = util.http_post('https://login.vtm.be/token', form={
+            response = util.http_post('https://login.vtmgo.be/token', form={
                 'refresh_token': self._account.refresh_token,
                 'client_id': 'vtm-go-androidtv',
                 'grant_type': 'refresh_token',
